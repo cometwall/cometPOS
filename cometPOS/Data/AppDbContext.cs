@@ -170,17 +170,23 @@ namespace cometPOS.Data
                 e.HasIndex(v => new { v.EmpresaId, v.Sku }).IsUnique();
             });
 
-            modelBuilder.Entity<Atributo>()
-                .HasOne(a => a.Empresa)
-                .WithMany()
-                .HasForeignKey(a => a.EmpresaId)
-                .OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<Atributo>(e =>
+            {
+                e.HasOne(a => a.Empresa)
+                    .WithMany()
+                    .HasForeignKey(a => a.EmpresaId)
+                    .OnDelete(DeleteBehavior.Restrict);
+                e.HasIndex(a => new { a.EmpresaId, a.Nombre }).IsUnique();
+            });
 
-            modelBuilder.Entity<AtributoValor>()
-                .HasOne(av => av.Atributo)
-                .WithMany()
-                .HasForeignKey(av => av.AtributoId)
-                .OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<AtributoValor>(e =>
+            {
+                e.HasOne(av => av.Atributo)
+                    .WithMany()
+                    .HasForeignKey(av => av.AtributoId)
+                    .OnDelete(DeleteBehavior.Restrict);
+                e.HasIndex(av => new { av.AtributoId, av.Valor }).IsUnique();
+            });
 
             modelBuilder.Entity<ProductoAtributo>(e =>
             {
