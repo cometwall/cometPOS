@@ -23,5 +23,7 @@ namespace cometPOS.Models
         public bool Activa { get; set; } = true;
         public DateTime FechaCreacion { get; set; } = DateTime.UtcNow;
         public DateTime? FechaActualizacion { get; set; }
+
+        public List<VarianteValor> Valores { get; set; } = new();
     }
 }

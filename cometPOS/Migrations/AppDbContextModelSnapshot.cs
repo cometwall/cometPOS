@@ -45,7 +45,8 @@ namespace cometPOS.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("EmpresaId");
+                    b.HasIndex("EmpresaId", "Nombre")
+                        .IsUnique();
 
                     b.ToTable("Atributos");
                 });
@@ -70,7 +71,8 @@ namespace cometPOS.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("AtributoId");
+                    b.HasIndex("AtributoId", "Valor")
+                        .IsUnique();
 
                     b.ToTable("AtributoValores");
                 });
@@ -153,7 +155,8 @@ namespace cometPOS.Migrations
 
                     b.HasIndex("CategoriaPadreId");
 
-                    b.HasIndex("EmpresaId");
+                    b.HasIndex("EmpresaId", "Nombre")
+                        .IsUnique();
 
                     b.ToTable("Categorias");
                 });
@@ -224,13 +227,12 @@ namespace cometPOS.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Codigo");
-
-                    b.HasIndex("EmpresaId");
-
                     b.HasIndex("UnidadId");
 
                     b.HasIndex("VarianteId");
+
+                    b.HasIndex("EmpresaId", "Codigo")
+                        .IsUnique();
 
                     b.ToTable("IdentificadoresProducto");
                 });
@@ -330,7 +332,8 @@ namespace cometPOS.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("EmpresaId");
+                    b.HasIndex("EmpresaId", "Nombre")
+                        .IsUnique();
 
                     b.ToTable("Marcas");
                 });
@@ -564,7 +567,8 @@ namespace cometPOS.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("VarianteId");
+                    b.HasIndex("VarianteId", "NumeroLote")
+                        .IsUnique();
 
                     b.ToTable("ProductoLotes");
                 });
@@ -601,11 +605,10 @@ namespace cometPOS.Migrations
 
                     b.HasIndex("LoteId");
 
-                    b.HasIndex("NumeroSerie");
-
                     b.HasIndex("SucursalId");
 
-                    b.HasIndex("VarianteId");
+                    b.HasIndex("VarianteId", "NumeroSerie")
+                        .IsUnique();
 
                     b.ToTable("ProductoSeries");
                 });
@@ -672,11 +675,9 @@ namespace cometPOS.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("EmpresaId");
-
                     b.HasIndex("ProductoId");
 
-                    b.HasIndex("Sku")
+                    b.HasIndex("EmpresaId", "Sku")
                         .IsUnique();
 
                     b.ToTable("ProductoVariantes");
@@ -758,7 +759,8 @@ namespace cometPOS.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("EmpresaId");
+                    b.HasIndex("EmpresaId", "Codigo")
+                        .IsUnique();
 
                     b.ToTable("Retornables");
                 });
@@ -874,7 +876,8 @@ namespace cometPOS.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("EmpresaId");
+                    b.HasIndex("EmpresaId", "Abreviatura")
+                        .IsUnique();
 
                     b.ToTable("UnidadesMedida");
                 });
@@ -1411,7 +1414,7 @@ namespace cometPOS.Migrations
                         .IsRequired();
 
                     b.HasOne("cometPOS.Models.ProductoVariante", "Variante")
-                        .WithMany()
+                        .WithMany("Valores")
                         .HasForeignKey("VarianteId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
@@ -1440,6 +1443,11 @@ namespace cometPOS.Migrations
                     b.Navigation("Atributos");
 
                     b.Navigation("Variantes");
+                });
+
+            modelBuilder.Entity("cometPOS.Models.ProductoVariante", b =>
+                {
+                    b.Navigation("Valores");
                 });
 
             modelBuilder.Entity("cometPOS.Models.SucursalProducto", b =>

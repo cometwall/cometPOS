@@ -205,7 +205,7 @@ namespace cometPOS.Data
             {
                 e.HasKey(vv => new { vv.VarianteId, vv.AtributoId });
                 e.HasOne(vv => vv.Variante)
-                    .WithMany()
+                    .WithMany(v => v.Valores)
                     .HasForeignKey(vv => vv.VarianteId)
                     .OnDelete(DeleteBehavior.Restrict);
                 e.HasOne(vv => vv.Atributo)

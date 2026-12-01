@@ -44,7 +44,29 @@ cometPOS/
 
 ## Requisitos
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download) — se desarrolló y probó con el SDK `10.0.402` (`dotnet --version`). El proyecto no fija un `global.json`, por lo que cualquier SDK `10.0.x` compatible con `net10.0` debería funcionar.
+### Software que debe estar instalado
+
+| Software | Obligatorio | Para qué se usa |
+|---|---|---|
+| [.NET 10 SDK](https://dotnet.microsoft.com/download) | Sí | Compilar y ejecutar la API |
+| [PostgreSQL 13+](https://www.postgresql.org/download/) | Sí | Base de datos |
+| [Git](https://git-scm.com/downloads) | Sí | Clonar el repositorio |
+| `dotnet-ef` (herramienta global) | Sí | Aplicar migraciones (`dotnet ef database update`) |
+| Visual Studio 2026 o VS Code (con extensión C# Dev Kit) | Recomendado | Edición y depuración |
+| pgAdmin o DBeaver | Opcional | Administrar la base de datos |
+| Extensión REST Client / Postman | Opcional | Probar endpoints (`cometPOS.http`) |
+
+Verifica la instalación:
+```bash
+dotnet --version
+psql --version
+git --version
+dotnet ef --version
+```
+
+### Detalle de versiones
+
+- [.NET 10 SDK]
 - [PostgreSQL](https://www.postgresql.org/download/) — sin versión mínima fijada explícitamente; se recomienda una versión compatible con Npgsql 10.x (PostgreSQL 13 o superior).
 
 ### Paquetes NuGet principales
@@ -80,8 +102,8 @@ dotnet tool update --global dotnet-ef --version 10.0.14
    dotnet user-secrets set "Jwt:Key" "<clave-secreta-larga>"
    dotnet user-secrets set "Jwt:Issuer" "cometPOS"
    dotnet user-secrets set "Jwt:Audience" "cometPOS"
-   dotner user-secrets set "Jwt:ExpireMinutes": "30",
-   dotner user-secrets set "Jwt:RefreshExpireDays": "7" 
+   dotnet user-secrets set "Jwt:ExpireMinutes" "30"
+   dotnet user-secrets set "Jwt:RefreshExpireDays" "7"
    ```
 3. Configura los orígenes permitidos para CORS (requerido, ya que se envían credenciales/cookies) en `appsettings.json` o `appsettings.Development.json`:
    ```json
