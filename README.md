@@ -88,9 +88,25 @@ dotnet tool install --global dotnet-ef --version 10.0.14
 dotnet tool update --global dotnet-ef --version 10.0.14
 ```
 
+### Requerimientos de la base de datos
+
+- **Motor**: PostgreSQL 13 o superior (el proveedor Npgsql 10.x usa tipos como `jsonb`, por lo que no se admiten otros motores como SQL Server o MySQL).
+- **Base de datos**: crear una base vacía (por ejemplo `cometpos`) antes de aplicar migraciones:
+  ```sql
+  CREATE DATABASE cometpos ENCODING 'UTF8';
+  ```
+- **Usuario**: un rol con permiso de conexión y de crear objetos (tablas, índices, secuencias) en el esquema `public` de esa base (por ejemplo, propietario de la base). Si se usa un usuario restringido, requiere `CREATE` sobre el esquema y acceso a la tabla `__EFMigrationsHistory`.
+- **Codificación**: UTF-8.
+- **Red**: el servidor debe aceptar conexiones desde la API (por defecto puerto `5432`; revisar `pg_hba.conf` y `listen_addresses` si no es local).
+- **Extensiones**: no se requiere ninguna extensión adicional de PostgreSQL.
+- **Esquema**: lo crean las migraciones de EF Core (`dotnet ef database update`); no se debe crear manualmente. Incluye tablas de organización (empresas, sucursales), identidad (usuarios, refresh tokens), catálogo, inventario, retornables, clientes y auditoría (`AuditLogs`, con columna `jsonb`).
+- **Cadena de conexión** (se define en user-secrets o variable de entorno `ConnectionStrings__DefaultConnection`):
+  `Host=localhost;Port=5432;Database=cometpos;Username=<usuario>;Password=<password>`
+- **Producción**: usar SSL (`SSL Mode=Require`), contraseña robusta y respaldos periódicos (`pg_dump`).
+
 ## Configuración
 
-1. Clona el repositorio:
+1. Clona
    ```bash
    git clone <url-del-repositorio>
    cd cometPOS
