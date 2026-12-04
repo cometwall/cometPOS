@@ -168,6 +168,3 @@ El login (`POST /api/auth/login`) devuelve el access token y el refresh token co
 
 El archivo `cometPOS/cometPOS.http` contiene peticiones de ejemplo que puedes ejecutar con la extensión REST Client o con `dotnet` HTTP tooling. También puedes usar [Postman CLI](https://learning.postman.com/docs/postman-cli/postman-cli-overview/) (`postman collection run`, `postman mock`, etc.) si prefieres trabajar con colecciones de Postman.
 
-## Licencia
-
-Define aquí la licencia del proyecto.
