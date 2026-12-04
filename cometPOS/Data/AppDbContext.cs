@@ -51,6 +51,9 @@ namespace cometPOS.Data
         public DbSet<InventarioRetornable> InventarioRetornables => Set<InventarioRetornable>();
         public DbSet<MovimientoRetornable> MovimientosRetornables => Set<MovimientoRetornable>();
 
+        // ===== Clientes =====
+        public DbSet<Cliente> Clientes => Set<Cliente>();
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Empresa>()
@@ -384,6 +387,18 @@ namespace cometPOS.Data
                     .HasForeignKey(m => m.UsuarioId)
                     .OnDelete(DeleteBehavior.Restrict);
                 e.HasIndex(m => m.FechaMovimiento);
+            });
+
+            // ----- Clientes -----
+            modelBuilder.Entity<Cliente>(e =>
+            {
+                e.HasOne(c => c.Empresa)
+                    .WithMany()
+                    .HasForeignKey(c => c.EmpresaId)
+                    .OnDelete(DeleteBehavior.Restrict);
+                e.HasIndex(c => new { c.EmpresaId, c.NumeroDocumento})
+                    .HasFilter("\"NumeroDocumento\" IS NOT NULL")
+                    .IsUnique();
             });
         }
     }

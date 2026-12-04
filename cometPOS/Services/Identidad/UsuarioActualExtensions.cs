@@ -14,5 +14,8 @@ namespace cometPOS.Services
 
         public static bool EsSuperAdmin(this ClaimsPrincipal user) =>
             user.IsInRole(SuperAdmin);
+
+        public static bool EsCajero(this ClaimsPrincipal user) =>
+            user.IsInRole("Cajero");
     }
 }

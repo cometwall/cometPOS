@@ -161,6 +161,60 @@ namespace cometPOS.Migrations
                     b.ToTable("Categorias");
                 });
 
+            modelBuilder.Entity("cometPOS.Models.Cliente", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Activo")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Direccion")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Email")
+                        .HasColumnType("text");
+
+                    b.Property<int>("EmpresaId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("FechaActualizacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<decimal>("LimiteCredito")
+                        .HasColumnType("numeric(18,4)");
+
+                    b.Property<string>("Nombre")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("NumeroDocumento")
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("Saldo")
+                        .HasColumnType("numeric(18,4)");
+
+                    b.Property<string>("Telefono")
+                        .HasColumnType("text");
+
+                    b.Property<string>("TipoDocumento")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EmpresaId", "NumeroDocumento")
+                        .IsUnique()
+                        .HasFilter("\"NumeroDocumento\" IS NOT NULL");
+
+                    b.ToTable("Clientes");
+                });
+
             modelBuilder.Entity("cometPOS.Models.Empresa", b =>
                 {
                     b.Property<int>("Id")
@@ -1010,6 +1064,17 @@ namespace cometPOS.Migrations
                         .IsRequired();
 
                     b.Navigation("CategoriaPadre");
+
+                    b.Navigation("Empresa");
+                });
+
+            modelBuilder.Entity("cometPOS.Models.Cliente", b =>
+                {
+                    b.HasOne("cometPOS.Models.Empresa", "Empresa")
+                        .WithMany()
+                        .HasForeignKey("EmpresaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
 
                     b.Navigation("Empresa");
                 });
