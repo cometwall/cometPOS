@@ -392,6 +392,55 @@ namespace cometPOS.Migrations
                     b.ToTable("Marcas");
                 });
 
+            modelBuilder.Entity("cometPOS.Models.MovimientoCuentaCliente", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<int>("ClienteId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("FechaMovimiento")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("MetodoPago")
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("Monto")
+                        .HasColumnType("numeric(18,4)");
+
+                    b.Property<string>("Notas")
+                        .HasColumnType("text");
+
+                    b.Property<long?>("ReferenciaId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("ReferenciaTipo")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Tipo")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int?>("UsuarioId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClienteId");
+
+                    b.HasIndex("FechaMovimiento");
+
+                    b.HasIndex("UsuarioId");
+
+                    b.HasIndex("ReferenciaTipo", "ReferenciaId");
+
+                    b.ToTable("MovimientoCuentaClientes");
+                });
+
             modelBuilder.Entity("cometPOS.Models.MovimientoInventario", b =>
                 {
                     b.Property<long>("Id")
@@ -1171,6 +1220,24 @@ namespace cometPOS.Migrations
                         .IsRequired();
 
                     b.Navigation("Empresa");
+                });
+
+            modelBuilder.Entity("cometPOS.Models.MovimientoCuentaCliente", b =>
+                {
+                    b.HasOne("cometPOS.Models.Cliente", "Cliente")
+                        .WithMany()
+                        .HasForeignKey("ClienteId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("cometPOS.Models.Usuario", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Cliente");
+
+                    b.Navigation("Usuario");
                 });
 
             modelBuilder.Entity("cometPOS.Models.MovimientoInventario", b =>

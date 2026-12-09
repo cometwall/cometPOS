@@ -53,6 +53,7 @@ namespace cometPOS.Data
 
         // ===== Clientes =====
         public DbSet<Cliente> Clientes => Set<Cliente>();
+        public DbSet<MovimientoCuentaCliente> MovimientoCuentaClientes => Set<MovimientoCuentaCliente>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -399,6 +400,20 @@ namespace cometPOS.Data
                 e.HasIndex(c => new { c.EmpresaId, c.NumeroDocumento})
                     .HasFilter("\"NumeroDocumento\" IS NOT NULL")
                     .IsUnique();
+            });
+
+            modelBuilder.Entity<MovimientoCuentaCliente>(e =>
+            {
+                e.HasOne(m => m.Cliente)
+                    .WithMany()
+                    .HasForeignKey(m => m.ClienteId)
+                    .OnDelete(DeleteBehavior.Restrict);
+                e.HasOne(m => m.Usuario)
+                    .WithMany()
+                    .HasForeignKey(m => m.UsuarioId)
+                    .OnDelete(DeleteBehavior.Restrict);
+                e.HasIndex(m => m.FechaMovimiento);
+                e.HasIndex(m => new { m.ReferenciaTipo, m.ReferenciaId });
             });
         }
     }

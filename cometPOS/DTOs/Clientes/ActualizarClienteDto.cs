@@ -11,6 +11,6 @@ namespace cometPOS.DTOs.Clientes
         public string? Email { get; set; }
         public string? Telefono { get; set; }
         public string? Direccion { get; set; }
-        public decimal LimiteCredito { get; set; }
+        public decimal? LimiteCredito { get; set; }
     }
 }

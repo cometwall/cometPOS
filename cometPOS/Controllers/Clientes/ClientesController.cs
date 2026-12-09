@@ -120,6 +120,8 @@ namespace cometPOS.Controllers.Clientes
             var cliente = await ClienteMiEmpresa()
                 .FirstOrDefaultAsync(c => c.Id == id && c.Activo);
 
+            var puedeEditarCredito = User.IsInRole("Admin") || User.IsInRole("SuperAdmin");
+
             if (cliente == null)
             {
                 return NotFound("Cliente no encontrado");
@@ -141,9 +143,11 @@ namespace cometPOS.Controllers.Clientes
             cliente.Direccion = dto.Direccion;
             cliente.FechaActualizacion = DateTime.UtcNow;
 
-            if (!User.EsCajero()) 
+            if (dto.LimiteCredito.HasValue && dto.LimiteCredito != cliente.LimiteCredito) 
             {
-                cliente.LimiteCredito = dto.LimiteCredito;
+                if (!puedeEditarCredito)
+                    return Forbid();
+                cliente.LimiteCredito = dto.LimiteCredito.Value;
             }
 
             await _context.SaveChangesAsync();

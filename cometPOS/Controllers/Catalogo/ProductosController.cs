@@ -33,6 +33,7 @@ namespace cometPOS.Controllers.Catalogo
                 .Where(p => p.Activo)
                 .Select(p => new ProductoDto
                 {
+                    Id = p.Id,
                     Nombre = p.Nombre,
                     Descripcion = p.Descripcion,
                     CategoriaId = p.CategoriaId,
@@ -107,7 +108,7 @@ namespace cometPOS.Controllers.Catalogo
 
         [HttpPost("Crear")]
         [Authorize(Roles = "SuperAdmin,Admin")]
-        public async Task<ActionResult<ProductoDto>> CrearProducto(CrearProductoDto dto)
+        public async Task<ActionResult<ProductoCreadoDto>> CrearProducto(CrearProductoDto dto)
         { 
             if (!await _context.UnidadesMedida.AnyAsync(p => p.Id == dto.UnidadBaseId && p.EmpresaId == EmpresaId))
                 return BadRequest("La unidad base no existe o no pertenece a tu empresa");
@@ -155,13 +156,14 @@ namespace cometPOS.Controllers.Catalogo
 
             await _context.SaveChangesAsync();
 
-            return CreatedAtAction(nameof(ObtenerProductos), null, new ProductoDto 
+            return CreatedAtAction(nameof(ObtenerProductos), null, new ProductoCreadoDto
             {
                 Id = producto.Id,
                 Nombre = producto.Nombre,
                 Descripcion = producto.Descripcion,
                 CategoriaId = producto.CategoriaId,
                 MarcaId = producto.MarcaId,
+                VarianteId = productoVariante.Id,
                 Sku = productoVariante.Sku,
                 PrecioVenta = productoVariante.PrecioVenta
             });
