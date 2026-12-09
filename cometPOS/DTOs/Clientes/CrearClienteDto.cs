@@ -13,5 +13,6 @@ namespace cometPOS.DTOs.Clientes
         public string? Direccion { get; set; }
         [Range(typeof(decimal), "0", "79228162514264337593543950335")]
         public decimal LimiteCredito { get; set; } = 0;
+        public int? SucursalId { get; set; }
     }
 }

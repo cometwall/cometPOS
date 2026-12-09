@@ -200,6 +200,9 @@ namespace cometPOS.Migrations
                     b.Property<decimal>("Saldo")
                         .HasColumnType("numeric(18,4)");
 
+                    b.Property<int>("SucursalId")
+                        .HasColumnType("integer");
+
                     b.Property<string>("Telefono")
                         .HasColumnType("text");
 
@@ -207,6 +210,8 @@ namespace cometPOS.Migrations
                         .HasColumnType("text");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("SucursalId");
 
                     b.HasIndex("EmpresaId", "NumeroDocumento")
                         .IsUnique()
@@ -1125,7 +1130,15 @@ namespace cometPOS.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("cometPOS.Models.Sucursal", "Sucursal")
+                        .WithMany()
+                        .HasForeignKey("SucursalId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.Navigation("Empresa");
+
+                    b.Navigation("Sucursal");
                 });
 
             modelBuilder.Entity("cometPOS.Models.IdentificadorProducto", b =>

@@ -8,6 +8,8 @@ namespace cometPOS.Models
         public int Id { get; set; }
         public int EmpresaId { get; set; }
         public Empresa Empresa { get; set; } = null!;
+        public int SucursalId { get; set; }
+        public Sucursal Sucursal { get; set; } = null!;
         [Required]
         public string Nombre { get; set; } = string.Empty;
         public string? TipoDocumento { get; set; }

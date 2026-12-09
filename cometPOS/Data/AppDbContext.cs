@@ -397,6 +397,12 @@ namespace cometPOS.Data
                     .WithMany()
                     .HasForeignKey(c => c.EmpresaId)
                     .OnDelete(DeleteBehavior.Restrict);
+
+                e.HasOne(c => c.Sucursal)
+                    .WithMany()
+                    .HasForeignKey(c => c.SucursalId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
                 e.HasIndex(c => new { c.EmpresaId, c.NumeroDocumento})
                     .HasFilter("\"NumeroDocumento\" IS NOT NULL")
                     .IsUnique();
