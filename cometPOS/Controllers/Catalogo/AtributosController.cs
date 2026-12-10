@@ -40,7 +40,7 @@ namespace cometPOS.Controllers.Catalogo
             return Ok(atributos);
         }
 
-        [HttpPost]
+        [HttpPost("Crear")]
         [Authorize(Roles = "SuperAdmin,Admin")]
         public async Task<ActionResult<AtributoDto>> CrearAtributo(CrearAtributoDto dto)
         {
