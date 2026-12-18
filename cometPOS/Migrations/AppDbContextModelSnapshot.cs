@@ -562,6 +562,101 @@ namespace cometPOS.Migrations
                     b.ToTable("MovimientosRetornables");
                 });
 
+            modelBuilder.Entity("cometPOS.Models.Orden", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int?>("ClienteId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("EmpresaId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("FechaApertura")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaCierre")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Notas")
+                        .HasColumnType("text");
+
+                    b.Property<int>("SucursalId")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("Total")
+                        .HasColumnType("numeric(18,4)");
+
+                    b.Property<int>("UsuarioId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClienteId");
+
+                    b.HasIndex("EmpresaId");
+
+                    b.HasIndex("UsuarioId");
+
+                    b.HasIndex("SucursalId", "Estado");
+
+                    b.ToTable("Ordenes");
+                });
+
+            modelBuilder.Entity("cometPOS.Models.OrdenDetalle", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<decimal>("Cantidad")
+                        .HasColumnType("numeric(18,4)");
+
+                    b.Property<decimal>("Descuento")
+                        .HasColumnType("numeric(18,4)");
+
+                    b.Property<decimal>("Factor")
+                        .HasColumnType("numeric(18,6)");
+
+                    b.Property<string>("Notas")
+                        .HasColumnType("text");
+
+                    b.Property<int>("OrdenId")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("PrecioUnitario")
+                        .HasColumnType("numeric(18,4)");
+
+                    b.Property<decimal>("Subtotal")
+                        .HasColumnType("numeric(18,4)");
+
+                    b.Property<int>("UnidadId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("VarianteId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OrdenId");
+
+                    b.HasIndex("UnidadId");
+
+                    b.HasIndex("VarianteId");
+
+                    b.ToTable("OrdenDetalles");
+                });
+
             modelBuilder.Entity("cometPOS.Models.Producto", b =>
                 {
                     b.Property<int>("Id")
@@ -1319,6 +1414,67 @@ namespace cometPOS.Migrations
                     b.Navigation("Usuario");
                 });
 
+            modelBuilder.Entity("cometPOS.Models.Orden", b =>
+                {
+                    b.HasOne("cometPOS.Models.Cliente", "Cliente")
+                        .WithMany()
+                        .HasForeignKey("ClienteId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("cometPOS.Models.Empresa", "Empresa")
+                        .WithMany()
+                        .HasForeignKey("EmpresaId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("cometPOS.Models.Sucursal", "Sucursal")
+                        .WithMany()
+                        .HasForeignKey("SucursalId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("cometPOS.Models.Usuario", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Cliente");
+
+                    b.Navigation("Empresa");
+
+                    b.Navigation("Sucursal");
+
+                    b.Navigation("Usuario");
+                });
+
+            modelBuilder.Entity("cometPOS.Models.OrdenDetalle", b =>
+                {
+                    b.HasOne("cometPOS.Models.Orden", "Orden")
+                        .WithMany("Detalles")
+                        .HasForeignKey("OrdenId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("cometPOS.Models.UnidadMedida", "UnidadMedida")
+                        .WithMany()
+                        .HasForeignKey("UnidadId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("cometPOS.Models.ProductoVariante", "ProductoVariante")
+                        .WithMany()
+                        .HasForeignKey("VarianteId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Orden");
+
+                    b.Navigation("ProductoVariante");
+
+                    b.Navigation("UnidadMedida");
+                });
+
             modelBuilder.Entity("cometPOS.Models.Producto", b =>
                 {
                     b.HasOne("cometPOS.Models.Categoria", "Categoria")
@@ -1581,6 +1737,11 @@ namespace cometPOS.Migrations
                     b.Navigation("Sucursales");
 
                     b.Navigation("Usuarios");
+                });
+
+            modelBuilder.Entity("cometPOS.Models.Orden", b =>
+                {
+                    b.Navigation("Detalles");
                 });
 
             modelBuilder.Entity("cometPOS.Models.Producto", b =>

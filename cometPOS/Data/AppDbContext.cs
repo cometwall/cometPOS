@@ -55,6 +55,10 @@ namespace cometPOS.Data
         public DbSet<Cliente> Clientes => Set<Cliente>();
         public DbSet<MovimientoCuentaCliente> MovimientoCuentaClientes => Set<MovimientoCuentaCliente>();
 
+        // ===== Ventas =====
+        public DbSet<Orden> Ordenes => Set<Orden>();
+        public DbSet<OrdenDetalle> OrdenDetalles => Set<OrdenDetalle>();
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Empresa>()
@@ -91,6 +95,48 @@ namespace cometPOS.Data
                 e.HasIndex(a => new { a.Entidad, a.EntidadId });
                 e.HasIndex(a => a.UsuarioId);
                 e.HasIndex(a => a.EmpresaId);
+            });
+            modelBuilder.Entity<Orden>(e =>
+            {
+                e.HasOne(o => o.Empresa)
+                    .WithMany()
+                    .HasForeignKey(o => o.EmpresaId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                e.HasOne(o => o.Sucursal)
+                    .WithMany()
+                    .HasForeignKey(o => o.SucursalId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                e.HasOne(o => o.Cliente)
+                    .WithMany()
+                    .HasForeignKey(o => o.ClienteId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                e.HasOne(o => o.Usuario)
+                    .WithMany()
+                    .HasForeignKey(o => o.UsuarioId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                e.HasIndex(o => new { o.SucursalId, o.Estado });
+            });
+
+            modelBuilder.Entity<OrdenDetalle>(e => 
+            {
+                e.HasOne(d => d.Orden)
+                    .WithMany(o => o.Detalles)
+                    .HasForeignKey(d => d.OrdenId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                e.HasOne(d => d.ProductoVariante)
+                    .WithMany()
+                    .HasForeignKey(d => d.VarianteId)
+                    .OnDelete(DeleteBehavior.Restrict);
+
+                e.HasOne(d => d.UnidadMedida)
+                    .WithMany()
+                    .HasForeignKey(d => d.UnidadId)
+                    .OnDelete(DeleteBehavior.Restrict);
             });
 
             ConfigureInventario(modelBuilder);
